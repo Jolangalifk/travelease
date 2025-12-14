@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TravelEase - Pemesanan Tiket</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3C59FF",
+              "background-light": "#f5f6f8",
+              "background-dark": "#0f1223",
+              "surface-dark": "#1c2a23",
+              "surface-border": "#29382f",
+              "text-muted": "#9db8a8",
+            },
+            fontFamily: {
+              display: "Plus Jakarta Sans",
+              body: ["Spline Sans", "Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased selection:bg-primary selection:text-background-dark"
+  >
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden"
+    >
+      <header
+        class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-gray-200 dark:border-b-[#29382f] bg-background-light/80 dark:bg-[#111814]/80 backdrop-blur-md px-4 md:px-10 py-3"
+      >
+        <div class="flex items-center gap-4">
+          <div class="size-8 text-primary">
+            <svg
+              fill="none"
+              viewbox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                clip-rule="evenodd"
+                d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                fill="currentColor"
+                fill-rule="evenodd"
+              ></path>
+            </svg>
+          </div>
+          <h2
+            class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]"
+          >
+            TravelEase
+          </h2>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+          <div class="flex items-center gap-2 text-primary font-bold">
+            <div
+              class="flex items-center justify-center size-6 rounded-full bg-primary text-background-dark text-xs"
+            >
+              1
+            </div>
+            <span>Pilihan</span>
+          </div>
+          <div class="w-12 h-[1px] bg-surface-border"></div>
+          <div class="flex items-center gap-2 text-text-muted">
+            <div
+              class="flex items-center justify-center size-6 rounded-full border border-surface-border text-xs"
+            >
+              2
+            </div>
+            <span>Pembayaran</span>
+          </div>
+          <div class="w-12 h-[1px] bg-surface-border"></div>
+          <div class="flex items-center gap-2 text-text-muted">
+            <div
+              class="flex items-center justify-center size-6 rounded-full border border-surface-border text-xs"
+            >
+              3
+            </div>
+            <span>Konfirmasi</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="size-10 overflow-hidden rounded-full bg-gray-200 dark:bg-surface-border"
+          >
+            <img
+              class="size-full object-cover"
+              data-alt="User profile avatar showing a smiling person"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7Oqj8Nd1Q1T_qRGPx-yheOlRvczTY3nc8Ah9J9dk1-QDVApuQQgzm4NXyqFE7vGiGhZpFYR246tUxI7-TKYzB1b7EV9zLnpRGGLkkW8b6yZ1qL4P8H5weB-_tbDkt9sZEzCnLHEUSRZS1Ga95QNhFaxwwbSs6yMXhJmVSyG1IPWzYcEf6eEFrl6vCR1knunu9cPVP5yRKE9fwpr32OEzYC9dLiiKbaPMhDf8ycfKCwH_lzy14PNEQa80_r2bzkPf6rnNRCyhoueY"
+            />
+          </div>
+        </div>
+      </header>
+      <div class="layout-container flex h-full grow flex-col">
+        <div
+          class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5 md:py-10"
+        >
+          <div
+            class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1"
+          >
+            <div class="flex flex-col lg:flex-row gap-8">
+              <div class="flex-1 flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                  <h1
+                    class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]"
+                  >
+                    Mulai Petualangan Anda
+                  </h1>
+                  <p
+                    class="text-gray-500 dark:text-text-muted text-base font-normal"
+                  >
+                    Lengkapi detail pemesanan Anda di bawah ini.
+                  </p>
+                </div>
+                <section>
+                  <h2
+                    class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-4 pt-2"
+                  >
+                    1. Kapan Anda akan berkunjung?
+                  </h2>
+                  <div
+                    class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-gray-200 dark:border-surface-border overflow-hidden"
+                  >
+                    <div
+                      class="flex flex-wrap xl:flex-nowrap justify-center gap-8"
+                    >
+                      <div class="flex-1 min-w-[300px] flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                          <button
+                            class="text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-surface-border rounded-full p-2 transition-colors"
+                          >
+                            <span class="material-symbols-outlined"
+                              >chevron_left</span
+                            >
+                          </button>
+                          <p
+                            class="text-gray-900 dark:text-white text-base font-bold"
+                          >
+                            September 2023
+                          </p>
+                          <div class="w-10"></div>
+                        </div>
+                        <div class="grid grid-cols-7 text-center">
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >M</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >S</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >S</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >R</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >K</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >J</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >S</span
+                          >
+                          <button
+                            class="h-10 w-full text-gray-400 dark:text-gray-600 text-sm font-medium rounded-full pointer-events-none"
+                          >
+                            28
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-400 dark:text-gray-600 text-sm font-medium rounded-full pointer-events-none"
+                          >
+                            29
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-400 dark:text-gray-600 text-sm font-medium rounded-full pointer-events-none"
+                          >
+                            30
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-400 dark:text-gray-600 text-sm font-medium rounded-full pointer-events-none"
+                          >
+                            31
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            1
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            2
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            3
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            4
+                          </button>
+                          <button
+                            class="h-10 w-full text-background-dark bg-primary text-sm font-bold rounded-full shadow-[0_0_15px_rgba(48,232,122,0.4)]"
+                          >
+                            5
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            6
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            7
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            8
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            9
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            10
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            11
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            12
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            13
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            14
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            15
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            16
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            17
+                          </button>
+                        </div>
+                      </div>
+                      <div
+                        class="hidden xl:block w-[1px] bg-surface-border mx-4"
+                      ></div>
+                      <div
+                        class="flex-1 min-w-[300px] flex flex-col gap-4 hidden md:flex"
+                      >
+                        <div class="flex items-center justify-between">
+                          <div class="w-10"></div>
+                          <p
+                            class="text-gray-900 dark:text-white text-base font-bold"
+                          >
+                            Oktober 2023
+                          </p>
+                          <button
+                            class="text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-surface-border rounded-full p-2 transition-colors"
+                          >
+                            <span class="material-symbols-outlined"
+                              >chevron_right</span
+                            >
+                          </button>
+                        </div>
+                        <div class="grid grid-cols-7 text-center">
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >M</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >S</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >S</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >R</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >K</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >J</span
+                          >
+                          <span class="text-xs font-bold text-text-muted py-2"
+                            >S</span
+                          >
+                          <button
+                            class="h-10 w-full col-start-1 text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            1
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            2
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            3
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            4
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            5
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            6
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            7
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            8
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            9
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            10
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            11
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            12
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            13
+                          </button>
+                          <button
+                            class="h-10 w-full text-gray-900 dark:text-white text-sm font-medium rounded-full hover:bg-gray-100 dark:hover:bg-surface-border transition-colors"
+                          >
+                            14
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section>
+                  <h2
+                    class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-4 pt-2"
+                  >
+                    2. Pilih Tiket
+                  </h2>
+                  <div class="flex flex-col gap-3">
+                    <div
+                      class="flex items-center justify-between p-4 bg-white dark:bg-surface-dark border border-gray-200 dark:border-surface-border rounded-xl"
+                    >
+                      <div>
+                        <p
+                          class="text-gray-900 dark:text-white font-bold text-lg"
+                        >
+                          Dewasa (18-64)
+                        </p>
+                        <p class="text-primary font-medium">Rp 450.000</p>
+                      </div>
+                      <div
+                        class="flex items-center gap-4 bg-gray-50 dark:bg-[#111814] rounded-full p-1 border border-gray-200 dark:border-surface-border"
+                      >
+                        <button
+                          class="size-10 rounded-full flex items-center justify-center bg-transparent text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-surface-border transition-all active:scale-95"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >remove</span
+                          >
+                        </button>
+                        <span
+                          class="text-gray-900 dark:text-white font-bold w-4 text-center"
+                          >2</span
+                        >
+                        <button
+                          class="size-10 rounded-full flex items-center justify-center bg-primary text-background-dark hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(48,232,122,0.3)]"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >add</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      class="flex items-center justify-between p-4 bg-white dark:bg-surface-dark border border-gray-200 dark:border-surface-border rounded-xl"
+                    >
+                      <div>
+                        <p
+                          class="text-gray-900 dark:text-white font-bold text-lg"
+                        >
+                          Anak-anak (4-17)
+                        </p>
+                        <p class="text-primary font-medium">Rp 250.000</p>
+                      </div>
+                      <div
+                        class="flex items-center gap-4 bg-gray-50 dark:bg-[#111814] rounded-full p-1 border border-gray-200 dark:border-surface-border"
+                      >
+                        <button
+                          class="size-10 rounded-full flex items-center justify-center bg-transparent text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-surface-border transition-all active:scale-95"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >remove</span
+                          >
+                        </button>
+                        <span
+                          class="text-gray-900 dark:text-white font-bold w-4 text-center"
+                          >1</span
+                        >
+                        <button
+                          class="size-10 rounded-full flex items-center justify-center bg-primary text-background-dark hover:brightness-110 transition-all active:scale-95 shadow-[0_0_10px_rgba(48,232,122,0.3)]"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >add</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      class="flex items-center justify-between p-4 bg-white dark:bg-surface-dark border border-gray-200 dark:border-surface-border rounded-xl"
+                    >
+                      <div>
+                        <p
+                          class="text-gray-900 dark:text-white font-bold text-lg"
+                        >
+                          Lansia (65+)
+                        </p>
+                        <p class="text-primary font-medium">Rp 350.000</p>
+                      </div>
+                      <div
+                        class="flex items-center gap-4 bg-gray-50 dark:bg-[#111814] rounded-full p-1 border border-gray-200 dark:border-surface-border"
+                      >
+                        <button
+                          class="size-10 rounded-full flex items-center justify-center bg-transparent text-gray-500 dark:text-gray-600 cursor-not-allowed"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >remove</span
+                          >
+                        </button>
+                        <span
+                          class="text-gray-500 dark:text-gray-600 font-bold w-4 text-center"
+                          >0</span
+                        >
+                        <button
+                          class="size-10 rounded-full flex items-center justify-center bg-gray-200 dark:bg-surface-border text-gray-900 dark:text-white hover:brightness-110 transition-all active:scale-95"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >add</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="pb-8">
+                  <h2
+                    class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-4 pt-2"
+                  >
+                    3. Metode Pembayaran
+                  </h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label class="cursor-pointer group relative">
+                      <input
+                        checked=""
+                        class="peer sr-only"
+                        name="payment"
+                        type="radio"
+                      />
+                      <div
+                        class="flex flex-col items-center gap-3 p-4 bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-surface-border rounded-xl transition-all peer-checked:border-primary peer-checked:bg-primary/10"
+                      >
+                        <div
+                          class="size-8 text-gray-900 dark:text-white group-hover:scale-110 transition-transform"
+                        >
+                          <span class="material-symbols-outlined text-[32px]"
+                            >credit_card</span
+                          >
+                        </div>
+                        <span
+                          class="text-sm font-bold text-gray-900 dark:text-white"
+                          >Kartu</span
+                        >
+                        <div
+                          class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 text-primary transition-opacity"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >check_circle</span
+                          >
+                        </div>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer group relative">
+                      <input class="peer sr-only" name="payment" type="radio" />
+                      <div
+                        class="flex flex-col items-center gap-3 p-4 bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-surface-border rounded-xl transition-all peer-checked:border-primary peer-checked:bg-primary/10"
+                      >
+                        <div
+                          class="size-8 text-gray-900 dark:text-white group-hover:scale-110 transition-transform"
+                        >
+                          <span class="material-symbols-outlined text-[32px]"
+                            >account_balance_wallet</span
+                          >
+                        </div>
+                        <span
+                          class="text-sm font-bold text-gray-900 dark:text-white"
+                          >PayPal</span
+                        >
+                        <div
+                          class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 text-primary transition-opacity"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >check_circle</span
+                          >
+                        </div>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer group relative">
+                      <input class="peer sr-only" name="payment" type="radio" />
+                      <div
+                        class="flex flex-col items-center gap-3 p-4 bg-white dark:bg-surface-dark border-2 border-gray-200 dark:border-surface-border rounded-xl transition-all peer-checked:border-primary peer-checked:bg-primary/10"
+                      >
+                        <div
+                          class="size-8 text-gray-900 dark:text-white group-hover:scale-110 transition-transform"
+                        >
+                          <span class="material-symbols-outlined text-[32px]"
+                            >smartphone</span
+                          >
+                        </div>
+                        <span
+                          class="text-sm font-bold text-gray-900 dark:text-white"
+                          >Apple Pay</span
+                        >
+                        <div
+                          class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 text-primary transition-opacity"
+                        >
+                          <span class="material-symbols-outlined text-[20px]"
+                            >check_circle</span
+                          >
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                  <div
+                    class="mt-4 flex items-center gap-2 text-xs text-text-muted"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >lock</span
+                    >
+                    <span>Pembayaran aman dan terenkripsi.</span>
+                  </div>
+                </section>
+              </div>
+              <div class="w-full lg:w-[380px] shrink-0">
+                <div class="sticky top-24">
+                  <div
+                    class="bg-white dark:bg-surface-dark rounded-2xl p-5 border border-gray-200 dark:border-surface-border shadow-xl"
+                  >
+                    <div
+                      class="relative h-40 w-full rounded-xl overflow-hidden mb-5 group"
+                    >
+                      <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"
+                      ></div>
+                      <img
+                        class="size-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        data-alt="Scenic view of a mountain landscape with mist and green trees during sunrise"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvpP09jvXJmM0vf9kUvYaZT1AATVYRhld9TDi3OREEFFkyMCQ9LakIbOLsyao7JglVxPsvzZ3Jgv2z2mhDdtGxPNKZU1te1oNTs3hJx7rIVGl_Kfh4mvheyTkP1FxZZoehPXLG5tesGpGAs27MkIzbEbHFNZFhANEEw48eCnYPGA-3L92AgAs9P6vJnF5Gx3FxULCFbv04BJ9RCaesoMS58piUXjDkETSQqmTWkSsjnyJvY_0sp2U5CgD-xwF_BUE3UOOH8K3of78"
+                      />
+                      <div class="absolute bottom-3 left-3 z-20">
+                        <h3 class="text-white font-bold text-lg leading-tight">
+                          Sunrise Gunung Bromo
+                        </h3>
+                        <div
+                          class="flex items-center gap-1 text-primary text-xs font-bold mt-0.5"
+                        >
+                          <span class="material-symbols-outlined text-[14px]"
+                            >location_on</span
+                          >
+                          <span data-location="Kyoto, Japan"
+                            >Jawa Timur, Indonesia</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                      <div
+                        class="flex items-center justify-between pb-3 border-b border-dashed border-gray-200 dark:border-surface-border"
+                      >
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="bg-gray-100 dark:bg-[#111814] p-2 rounded-lg text-gray-900 dark:text-white"
+                          >
+                            <span class="material-symbols-outlined"
+                              >calendar_month</span
+                            >
+                          </div>
+                          <div>
+                            <p
+                              class="text-xs text-text-muted uppercase tracking-wider font-bold"
+                            >
+                              Tanggal
+                            </p>
+                            <p
+                              class="text-sm font-bold text-gray-900 dark:text-white"
+                            >
+                              05 Sep 2023
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          class="text-xs font-bold text-primary hover:underline"
+                        >
+                          Ubah
+                        </button>
+                      </div>
+                      <div class="space-y-3">
+                        <p
+                          class="text-xs text-text-muted uppercase tracking-wider font-bold mb-1"
+                        >
+                          Tiket
+                        </p>
+                        <div class="flex justify-between items-center text-sm">
+                          <span class="text-gray-600 dark:text-gray-300"
+                            >2x Dewasa</span
+                          >
+                          <span
+                            class="text-gray-900 dark:text-white font-medium"
+                            >Rp 900.000</span
+                          >
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                          <span class="text-gray-600 dark:text-gray-300"
+                            >1x Anak</span
+                          >
+                          <span
+                            class="text-gray-900 dark:text-white font-medium"
+                            >Rp 250.000</span
+                          >
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                          <span class="text-gray-600 dark:text-gray-300"
+                            >Biaya Layanan</span
+                          >
+                          <span
+                            class="text-gray-900 dark:text-white font-medium"
+                            >Rp 50.000</span
+                          >
+                        </div>
+                      </div>
+                      <div
+                        class="mt-2 pt-4 border-t border-gray-200 dark:border-surface-border flex items-end justify-between"
+                      >
+                        <div>
+                          <p class="text-xs text-text-muted mb-0.5">
+                            Total Harga
+                          </p>
+                          <p class="text-xs text-text-muted">
+                            (termasuk pajak)
+                          </p>
+                        </div>
+                        <p
+                          class="text-3xl font-black text-gray-900 dark:text-white tracking-tight"
+                        >
+                          Rp 1.200.000
+                        </p>
+                      </div>
+                      <button
+                        class="group relative w-full overflow-hidden rounded-full bg-primary py-4 text-center font-bold text-[#111814] transition-transform active:scale-[0.98] mt-2"
+                      >
+                        <span
+                          class="relative z-10 flex items-center justify-center gap-2"
+                        >
+                          Bayar &amp; Pesan Sekarang
+                          <span
+                            class="material-symbols-outlined transition-transform group-hover:translate-x-1"
+                            >arrow_forward</span
+                          >
+                        </span>
+                        <div
+                          class="absolute inset-0 -z-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-100"
+                        ></div>
+                      </button>
+                      <p class="text-center text-xs text-text-muted mt-1">
+                        Pembatalan gratis hingga 24 jam sebelum perjalanan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TravelEase - Sistem Rekomendasi Wisata</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3C59FF",
+              "background-light": "#f5f6f8",
+              "background-dark": "#0f1223",
+              "surface-dark": "#1e2b23",
+              "text-muted": "#9db8a8",
+            },
+            fontFamily: { display: "Plus Jakarta Sans" },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden h-screen flex selection:bg-primary selection:text-background-dark"
+  >
+    <aside
+      class="hidden lg:flex flex-col w-64 h-full border-r border-[#29382f] bg-background-dark flex-shrink-0"
+    >
+      <div class="p-6 flex flex-col h-full justify-between">
+        <div class="flex flex-col gap-8">
+          <div class="flex gap-3 items-center">
+            <div
+              class="bg-center bg-no-repeat bg-cover rounded-full size-10"
+              data-alt="TravelEase Logo with a stylized mountain icon"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrBQuGo8MWiVJaLbo3V0IvESfX_J8s7mevgVpb0mPmsPSJXWx8rJHBW11J1Q4geRb2nosw_O07R7gQamSO9Zpjgtk1GvpKPBS4PRwun-MLf8Txz0Vnl8itd08OLHNR_pXCyHMXeT4RMvE0de5dEnNjrVzIQkLq6LI624ricGeNNS_McocwSTRefzpAYq5-yEEjMvEHdH45ivHEEf1B04HdNRuvcOoxkUE84fPQercWrYaqczw0saJsQlHbItoHFTnvZgRJbcwA1zM');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1 class="text-white text-lg font-bold leading-none">
+                TravelEase
+              </h1>
+              <p class="text-text-muted text-xs font-normal leading-normal">
+                Jelajahi Nusantara
+              </p>
+            </div>
+          </div>
+          <nav class="flex flex-col gap-2">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-full bg-surface-dark group hover:bg-primary/20 transition-colors"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-primary group-hover:text-primary"
+                >home</span
+              >
+              <p class="text-white text-sm font-medium leading-normal">
+                Beranda
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-surface-dark transition-colors group"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-text-muted group-hover:text-white transition-colors"
+                >confirmation_number</span
+              >
+              <p
+                class="text-text-muted group-hover:text-white transition-colors text-sm font-medium leading-normal"
+              >
+                Pesanan
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-surface-dark transition-colors group"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-text-muted group-hover:text-white transition-colors"
+                >favorite</span
+              >
+              <p
+                class="text-text-muted group-hover:text-white transition-colors text-sm font-medium leading-normal"
+              >
+                Favorit
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-full hover:bg-surface-dark transition-colors group"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-text-muted group-hover:text-white transition-colors"
+                >settings</span
+              >
+              <p
+                class="text-text-muted group-hover:text-white transition-colors text-sm font-medium leading-normal"
+              >
+                Pengaturan
+              </p>
+            </a>
+          </nav>
+        </div>
+        <div
+          class="flex items-center gap-3 px-3 py-3 rounded-full bg-surface-dark border border-[#29382f]"
+        >
+          <div
+            class="bg-center bg-no-repeat bg-cover rounded-full size-8"
+            data-alt="User profile picture of a smiling person"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA31Lq6vdfmAOesuSKGzMznuHQHbEK5FEGX2iBBA7K0floN7D5c5hwNVvPJmG2vEAoHTzwFBkQmQ26wW9NJumhS4Q0xKQR5hP4diIuKqDZf90xVf-CxoMPEkP8zmwcDK86Jzo3MbK0GQ1FH8Hab59DoWWsEyg7flo2ABy9SKR2IMwq9-9zrx4-_nArx7s-tBSfQ44WkwXEgNXcHd-FFl4Z7MmbDJ_TVsO3gQeNaazcm6LGY02ZVr5ig9cPNB8GVVwYVdJj9BulxaCs');
+            "
+          ></div>
+          <div class="flex flex-col">
+            <p class="text-white text-xs font-bold">Alex Johnson</p>
+            <p class="text-text-muted text-[10px]">Jakarta, Indonesia</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+      <header
+        class="w-full px-6 py-4 flex items-center justify-between gap-4 bg-background-dark/95 backdrop-blur z-20 sticky top-0 border-b border-[#29382f]"
+      >
+        <div class="flex items-center gap-4 lg:hidden">
+          <button class="text-white">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+        <div class="flex-1 max-w-2xl">
+          <label
+            class="flex w-full items-center h-12 rounded-full bg-surface-dark border border-[#29382f] focus-within:border-primary/50 transition-colors px-4 gap-3"
+          >
+            <span class="material-symbols-outlined text-text-muted"
+              >search</span
+            >
+            <input
+              class="bg-transparent border-none text-white placeholder-text-muted focus:ring-0 w-full text-sm h-full"
+              placeholder="Cari kuliner di Jogja, alam di Lombok..."
+              type="text"
+            />
+            <button
+              class="bg-primary/20 p-1.5 rounded-full hover:bg-primary/40 transition-colors"
+            >
+              <span class="material-symbols-outlined text-primary text-lg"
+                >mic</span
+              >
+            </button>
+          </label>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            class="relative p-2 rounded-full hover:bg-surface-dark transition-colors text-white"
+          >
+            <span class="material-symbols-outlined">notifications</span>
+            <span
+              class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"
+            ></span>
+          </button>
+        </div>
+      </header>
+      <div
+        class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 scroll-smooth pb-20"
+      >
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 flex flex-col gap-4">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 w-fit"
+            >
+              <span class="material-symbols-outlined text-primary text-sm"
+                >location_on</span
+              >
+              <span
+                class="text-primary text-xs font-bold uppercase tracking-wide"
+                >Menjelajah dari Jakarta</span
+              >
+            </div>
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight"
+            >
+              Temukan Petualangan
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal-400"
+                >Nusantara</span
+              >
+              Berikutnya
+            </h1>
+            <p class="text-text-muted text-lg max-w-lg">
+              Berdasarkan minatmu pada alam dan fotografi, kami telah memilihkan
+              destinasi terbaik di Indonesia khusus untukmu.
+            </p>
+            <div class="flex gap-4 pt-2">
+              <button
+                class="bg-primary text-background-dark hover:bg-white transition-colors px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-lg">map</span>
+                Lihat Peta
+              </button>
+              <button
+                class="bg-surface-dark text-white border border-[#29382f] hover:border-primary/50 transition-colors px-6 py-3 rounded-full font-bold text-sm"
+              >
+                Ubah Preferensi
+              </button>
+            </div>
+          </div>
+          <div
+            class="md:col-span-5 h-64 md:h-80 rounded-2xl overflow-hidden relative group shadow-2xl shadow-primary/5"
+          >
+            <div
+              class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+              data-location="Gunung Bromo Preview"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALJbLT7lyth3ryNd_r4nTZoNgfMazkSKsy0_anvR75Sywej_5MVeFrEh3kAKGHrXXgSocE7l_9F_zUGGIfS8SjHcYwnFwwDeuSSKI3ya0I-ogvmw8Cmkr0wX4-OLzOqz_jBOEIkinKe1aE_8whnnt24cMQ3_3IHBKxX_nNF5eNTTDkD32OnXPpJFJ2uPi92v_gbhz8RT9if0g0oC-ro5g1iD4eLH-80lT96U1LO3QiWeVZDNvpV8T8k8ZH2Y2thgQrgETp_S56Rrw');
+              "
+            ></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-background-dark/90 to-transparent"
+            ></div>
+            <div
+              class="absolute bottom-4 left-4 right-4 bg-background-dark/80 backdrop-blur-md p-4 rounded-xl border border-white/10 flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span class="text-xs text-text-muted uppercase font-bold"
+                  >Pilihan Utama</span
+                >
+                <span class="text-white font-bold text-lg"
+                  >Gunung Bromo, Jawa Timur</span
+                >
+              </div>
+              <div
+                class="bg-primary text-background-dark text-xs font-black px-3 py-1.5 rounded-full"
+              >
+                98% COCOK
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-white">
+              Sesuaikan Gaya Liburanmu
+            </h2>
+            <button class="text-primary text-sm font-bold hover:underline">
+              Reset filter
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-background-dark font-bold transition-all hover:opacity-90"
+            >
+              <span class="material-symbols-outlined text-lg">hiking</span>
+              <span>Mendaki</span>
+            </button>
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-background-dark font-bold transition-all hover:opacity-90"
+            >
+              <span class="material-symbols-outlined text-lg"
+                >photo_camera</span
+              >
+              <span>Fotografi</span>
+            </button>
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-[#29382f] text-text-muted hover:text-white hover:border-white/20 transition-all"
+            >
+              <span class="material-symbols-outlined text-lg">restaurant</span>
+              <span>Kuliner</span>
+            </button>
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-[#29382f] text-text-muted hover:text-white hover:border-white/20 transition-all"
+            >
+              <span class="material-symbols-outlined text-lg">forest</span>
+              <span>Alam</span>
+            </button>
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-[#29382f] text-text-muted hover:text-white hover:border-white/20 transition-all"
+            >
+              <span class="material-symbols-outlined text-lg"
+                >temple_buddhist</span
+              >
+              <span>Budaya</span>
+            </button>
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-[#29382f] text-text-muted hover:text-white hover:border-white/20 transition-all"
+            >
+              <span class="material-symbols-outlined text-lg"
+                >shopping_bag</span
+              >
+              <span>Belanja</span>
+            </button>
+            <button
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-dark border border-[#29382f] text-text-muted hover:text-white hover:border-white/20 transition-all"
+            >
+              <span class="material-symbols-outlined text-lg">pool</span>
+              <span>Renang</span>
+            </button>
+          </div>
+        </section>
+        <section class="space-y-6">
+          <div class="flex items-end justify-between">
+            <h2 class="text-2xl font-bold text-white">
+              Rekomendasi untuk Kamu
+            </h2>
+            <div class="flex gap-2">
+              <button
+                class="p-2 rounded-full bg-surface-dark hover:bg-white/10 text-white transition-colors disabled:opacity-50"
+              >
+                <span class="material-symbols-outlined">arrow_back</span>
+              </button>
+              <button
+                class="p-2 rounded-full bg-surface-dark hover:bg-white/10 text-white transition-colors"
+              >
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            <div
+              class="group flex flex-col bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border border-transparent hover:border-primary/20"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  data-alt="Traditional Japanese temple in Kyoto surrounded by autumn leaves"
+                  style="
+                    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0_RZ0n86qe7dVGNtoLqmralXpGSxPYuT3K_ZYh_TY0jmmYLhLvgN-FyAoX-onWCDrn9C6gwBjB3NRdk3so6uZVYoJG-9sy7zf_RKIj2I-sonSy4yWOwgjqkSn4VyCO-iLBS0_j6J46vhqsbCochtN3NCwTWnWH-yQLfkgKrnQU4WtJCZ3edSJOxDF8DSKKWl83HSNsCkt_ds8ceVByO-zWCMNOtHl6HLDivNj2qJ_jAuIR8_iuJeWqOYEDIGRRvYxp6oDOYamUKI');
+                  "
+                ></div>
+                <div
+                  class="absolute top-3 right-3 bg-primary text-background-dark text-xs font-black px-3 py-1.5 rounded-full shadow-lg"
+                >
+                  98% COCOK
+                </div>
+                <button
+                  class="absolute top-3 left-3 bg-background-dark/50 hover:bg-primary hover:text-background-dark text-white backdrop-blur-sm p-2 rounded-full transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm block"
+                    >favorite</span
+                  >
+                </button>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent"
+                >
+                  <h3 class="text-white font-bold text-xl leading-tight">
+                    Candi Prambanan, Solo/Jogja
+                  </h3>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center gap-1 text-yellow-400">
+                    <span class="material-symbols-outlined text-sm">star</span>
+                    <span class="font-bold">4.9</span>
+                    <span class="text-text-muted font-normal">(1.2rb)</span>
+                  </div>
+                  <span class="text-white font-bold"
+                    >Rp 500rb
+                    <span class="text-text-muted font-normal text-xs"
+                      >/ paket</span
+                    ></span
+                  >
+                </div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Budaya</span
+                  >
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Sejarah</span
+                  >
+                </div>
+                <button
+                  class="mt-auto w-full bg-[#29382f] hover:bg-primary hover:text-background-dark text-white font-bold py-2.5 rounded-xl transition-colors"
+                >
+                  Lihat Detail
+                </button>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border border-transparent hover:border-primary/20"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  data-alt="Blue Ridge Mountains landscape with fog"
+                  style="
+                    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBd4vc7iTK8bnGK32OQaMvW8Q0qYtxI17eHyCzELxVVdGUO5r_pk8LQQSXOuGvTNcjxl0PK-99ZJWUHnQpYMbzyv60LUwN5l4LxDBQhBhz4fz7dXa65fRoqObpV4TTAdYFcN5vknUkwkKmAsQ4Q9R9g1B23KHrdQaNwxjIqPfcM-6OydAAH8mTZx3eAXUJkasnbA7NOMtRygf0g_D3neQgfWKclb9M3EceudaZTHzzdtHLoazVZbmHQY96UyXTkFXtkdmqL6-yt6T8');
+                  "
+                ></div>
+                <div
+                  class="absolute top-3 right-3 bg-primary text-background-dark text-xs font-black px-3 py-1.5 rounded-full shadow-lg"
+                >
+                  95% COCOK
+                </div>
+                <button
+                  class="absolute top-3 left-3 bg-background-dark/50 hover:bg-primary hover:text-background-dark text-white backdrop-blur-sm p-2 rounded-full transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm block"
+                    >favorite</span
+                  >
+                </button>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent"
+                >
+                  <h3 class="text-white font-bold text-xl leading-tight">
+                    Gunung Rinjani, Lombok
+                  </h3>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center gap-1 text-yellow-400">
+                    <span class="material-symbols-outlined text-sm">star</span>
+                    <span class="font-bold">4.7</span>
+                    <span class="text-text-muted font-normal">(840)</span>
+                  </div>
+                  <span class="text-white font-bold"
+                    >Rp 2.5jt
+                    <span class="text-text-muted font-normal text-xs"
+                      >/ trip</span
+                    ></span
+                  >
+                </div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Mendaki</span
+                  >
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Alam</span
+                  >
+                </div>
+                <button
+                  class="mt-auto w-full bg-[#29382f] hover:bg-primary hover:text-background-dark text-white font-bold py-2.5 rounded-xl transition-colors"
+                >
+                  Lihat Detail
+                </button>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border border-transparent hover:border-primary/20"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  data-alt="Northern Lights visible over a snowy landscape in Iceland"
+                  style="
+                    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4j9gvplPskTtggl89tD-j5WobditKr6tEVBqdo4mbUQBPZlZI9jS1gqLbrwpwjiKJJkJ01PrVdZemj1Rjg1SSbU0eTFA55AbQ36O2J7bh177ylEo1zX_GQhbPNsg4q1lYd9sgXZ0_firMPx-3QXZRcdJ_qM6PQpDzzb-u0xk-muVKWFsAnYJz0zfJ2I0uk4mSiQpFBLNrb3Cft2vkIz8i1o5ZJQkHuNmQT1lccZ7rS3eXF6V7wmGWuBthn4RwCCQvd2XDPjeZgEc');
+                  "
+                ></div>
+                <div
+                  class="absolute top-3 right-3 bg-primary/20 text-primary border border-primary/20 text-xs font-black px-3 py-1.5 rounded-full backdrop-blur-md"
+                >
+                  88% COCOK
+                </div>
+                <button
+                  class="absolute top-3 left-3 bg-background-dark/50 hover:bg-primary hover:text-background-dark text-white backdrop-blur-sm p-2 rounded-full transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm block"
+                    >favorite</span
+                  >
+                </button>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent"
+                >
+                  <h3 class="text-white font-bold text-xl leading-tight">
+                    Dataran Tinggi Dieng, Jateng
+                  </h3>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center gap-1 text-yellow-400">
+                    <span class="material-symbols-outlined text-sm">star</span>
+                    <span class="font-bold">5.0</span>
+                    <span class="text-text-muted font-normal">(2.1rb)</span>
+                  </div>
+                  <span class="text-white font-bold"
+                    >Rp 800rb
+                    <span class="text-text-muted font-normal text-xs"
+                      >/ trip</span
+                    ></span
+                  >
+                </div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Fotografi</span
+                  >
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Petualangan</span
+                  >
+                </div>
+                <button
+                  class="mt-auto w-full bg-[#29382f] hover:bg-primary hover:text-background-dark text-white font-bold py-2.5 rounded-xl transition-colors"
+                >
+                  Lihat Detail
+                </button>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col bg-surface-dark rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 border border-transparent hover:border-primary/20"
+            >
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  data-alt="Scenic coastline of Amalfi Coast in Italy"
+                  style="
+                    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjOLfG5eIGJ9Pg8E8pOczher5eW_fCbDjOnvVqDCzzuUVkN-xDf8eO_qabLqiEvTNtbFigIGZpAZI_NMI8cZ5ad2GhVeAykUb2oPgJH6W8-0nZU_6obb-PfGiNex-8JIzM2a4qht-OHHoehSEF6XLZMD5PuMxl4dXf4HWksq-jFSx3ha2bXIn4BFs8XIVlgidiRKTvQ6_hiq4XfvnmpSvjCpkBgodD4HaYGfNag0rs8tpcqI4Z7WfWPfhRIRO_SNRwQfHNIkpwEx4');
+                  "
+                ></div>
+                <div
+                  class="absolute top-3 right-3 bg-primary/20 text-primary border border-primary/20 text-xs font-black px-3 py-1.5 rounded-full backdrop-blur-md"
+                >
+                  85% COCOK
+                </div>
+                <button
+                  class="absolute top-3 left-3 bg-background-dark/50 hover:bg-primary hover:text-background-dark text-white backdrop-blur-sm p-2 rounded-full transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm block"
+                    >favorite</span
+                  >
+                </button>
+                <div
+                  class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark via-background-dark/80 to-transparent"
+                >
+                  <h3 class="text-white font-bold text-xl leading-tight">
+                    Labuan Bajo, NTT
+                  </h3>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between text-sm">
+                  <div class="flex items-center gap-1 text-yellow-400">
+                    <span class="material-symbols-outlined text-sm">star</span>
+                    <span class="font-bold">4.8</span>
+                    <span class="text-text-muted font-normal">(900)</span>
+                  </div>
+                  <span class="text-white font-bold"
+                    >Rp 3.5jt
+                    <span class="text-text-muted font-normal text-xs"
+                      >/ trip</span
+                    ></span
+                  >
+                </div>
+                <div class="flex flex-wrap gap-2 mb-2">
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Laut</span
+                  >
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider text-text-muted bg-[#29382f] px-2 py-1 rounded-full"
+                    >Renang</span
+                  >
+                </div>
+                <button
+                  class="mt-auto w-full bg-[#29382f] hover:bg-primary hover:text-background-dark text-white font-bold py-2.5 rounded-xl transition-colors"
+                >
+                  Lihat Detail
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="space-y-6 pt-6 border-t border-[#29382f]">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="material-symbols-outlined text-text-muted"
+              >history</span
+            >
+            Berdasarkan riwayat pencarianmu
+          </h2>
+          <div
+            class="flex overflow-x-auto gap-4 pb-4 no-scrollbar -mx-6 px-6 md:mx-0 md:px-0"
+          >
+            <div
+              class="flex-shrink-0 w-72 flex gap-3 p-3 bg-surface-dark rounded-xl items-center border border-transparent hover:border-primary/20 transition-all cursor-pointer"
+            >
+              <div
+                class="w-20 h-20 rounded-lg bg-cover bg-center flex-shrink-0"
+                data-alt="Swiss Alps mountain range"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDwyALr_avVFUxTb1iVEkzr1SXZgY41T3JzyLX9p7o0awUTj4I6OpvbYJ4shutRSpOOZ70Gb4m_wjM_MULahcWBULNtsX80rRWWYeTcci_KK7RHOpXmhenB3TofUS0DxWiCjkv95VHqC3Z8ZL68dsBsNGiWfEnxKC_RZMzVAWZtFnAO_yA44CvL50dtv3rXaivanMOFdpxGXIRHVkoFACUAANyLQrY9WVpw8uMwncxkbaFE-_9YAIsaAGqVAKjx5fXfZMZbCSzT4x4');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <h4 class="font-bold text-white text-sm">Gunung Merapi</h4>
+                <p class="text-xs text-text-muted">Dilihat 2 hari lalu</p>
+                <span class="text-primary text-[10px] font-bold mt-1"
+                  >Serupa dengan Mendaki</span
+                >
+              </div>
+            </div>
+            <div
+              class="flex-shrink-0 w-72 flex gap-3 p-3 bg-surface-dark rounded-xl items-center border border-transparent hover:border-primary/20 transition-all cursor-pointer"
+            >
+              <div
+                class="w-20 h-20 rounded-lg bg-cover bg-center flex-shrink-0"
+                data-alt="Bustling street market in Bangkok"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBd6J5S7SN6lvLhxADc2DHQpJqis6W1pEmDWZ6yathj7X3nEV1Psu4Xq_day6IaPC6IY_3V95hBvdiux3qsmMr4y0XuURTo3tb3OmpT-oWKSPKSgZK6coO-HFaHAsCDuGNW2c-60Z901JyqagzBWgetCEeHa14xZ7WeLIfPR6JRg04CaOnMqew8xmndrLVCu9kQbmktBeSA8Ix-sJrudhwG2Ma4IHjT0lPwtt7KYGWQw70y25v9Oy9ByGvsxq8iPeAj1RLSX8aqv3I');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <h4 class="font-bold text-white text-sm">Malioboro, Jogja</h4>
+                <p class="text-xs text-text-muted">Dilihat 1 minggu lalu</p>
+                <span class="text-primary text-[10px] font-bold mt-1"
+                  >Serupa dengan Belanja</span
+                >
+              </div>
+            </div>
+            <div
+              class="flex-shrink-0 w-72 flex gap-3 p-3 bg-surface-dark rounded-xl items-center border border-transparent hover:border-primary/20 transition-all cursor-pointer"
+            >
+              <div
+                class="w-20 h-20 rounded-lg bg-cover bg-center flex-shrink-0"
+                data-alt="Ancient ruins of Machu Picchu"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7IEAUQcGKzyv4sDldqvR7KGieNS3WubbHkopR9L2HNpbu-rDcEGJH5hYxlpq6VU1oC-9i_z_C8odqqlmN1vVcY02jd7X54tsMY-95fma6TDsotPuPnEYUtWNL5rujHyrxD5jSv2vZezYa1q7i4frMcoNbKr5u2uHK6-GdgGqTQoo93Ntaw9xyFym5VCwUa7jycHEXTgC9Nb4tGIgOMrwl99aqVygfmaFNiXVVlOkpAZsIKIsrJdYFLMG1TWi5uJbaN016p9pTWmg');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <h4 class="font-bold text-white text-sm">Candi Borobudur</h4>
+                <p class="text-xs text-text-muted">Dilihat kemarin</p>
+                <span class="text-primary text-[10px] font-bold mt-1"
+                  >Serupa dengan Budaya</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

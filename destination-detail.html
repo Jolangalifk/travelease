@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Candi Borobudur - TravelEase</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3C59FF",
+              "background-light": "#f5f6f8",
+              "background-dark": "#0f1223",
+              "surface-dark": "#1E2923",
+              "surface-darker": "#111814",
+            },
+            fontFamily: {
+              display: "Plus Jakarta Sans",
+              body: ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #112117;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #29382f;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #30e87a;
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-[#111814] dark:text-white overflow-x-hidden min-h-screen flex flex-col"
+  >
+    <header
+      class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-[#29382f]"
+    >
+      <div
+        class="max-w-[1440px] mx-auto px-4 lg:px-10 py-3 flex items-center justify-between whitespace-nowrap"
+      >
+        <div class="flex items-center gap-8">
+          <a class="flex items-center gap-3 text-white" href="#">
+            <div class="size-8 text-primary">
+              <svg
+                class="w-full h-full text-current"
+                fill="none"
+                viewbox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  clip-rule="evenodd"
+                  d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-white text-xl font-bold tracking-tight">
+              TravelEase
+            </h2>
+          </a>
+          <label class="hidden md:flex flex-col min-w-40 h-10 w-64 group">
+            <div
+              class="flex w-full flex-1 items-stretch rounded-xl h-full bg-[#29382f] focus-within:ring-2 focus-within:ring-primary/50 transition-all"
+            >
+              <div
+                class="text-[#9db8a8] flex items-center justify-center pl-4 rounded-l-xl"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >search</span
+                >
+              </div>
+              <input
+                class="flex w-full min-w-0 flex-1 bg-transparent border-none text-white focus:ring-0 placeholder:text-[#9db8a8] px-3 text-sm"
+                placeholder="Cari destinasi..."
+              />
+            </div>
+          </label>
+        </div>
+        <div class="flex items-center gap-6">
+          <nav class="hidden lg:flex items-center gap-8">
+            <a
+              class="text-white hover:text-primary transition-colors text-sm font-medium"
+              href="#"
+              >Destinasi</a
+            >
+            <a
+              class="text-white hover:text-primary transition-colors text-sm font-medium"
+              href="#"
+              >Paket Wisata</a
+            >
+            <a
+              class="text-white hover:text-primary transition-colors text-sm font-medium"
+              href="#"
+              >Tentang Kami</a
+            >
+          </nav>
+          <div class="flex gap-3">
+            <button
+              class="flex items-center justify-center size-10 rounded-full bg-[#29382f] hover:bg-[#3c5345] transition-colors text-white"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >currency_exchange</span
+              >
+            </button>
+            <button
+              class="flex items-center justify-center size-10 rounded-full bg-[#29382f] hover:bg-[#3c5345] transition-colors text-white"
+            >
+              <span class="material-symbols-outlined text-[20px]">person</span>
+            </button>
+            <button
+              class="lg:hidden flex items-center justify-center size-10 rounded-full bg-[#29382f] text-white"
+            >
+              <span class="material-symbols-outlined">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 lg:px-20 pb-20">
+      <div class="flex flex-wrap gap-2 py-6 items-center">
+        <a
+          class="text-[#9db8a8] hover:text-primary transition-colors text-sm font-medium"
+          href="#"
+          >Beranda</a
+        >
+        <span class="text-[#9db8a8] text-sm font-medium">/</span>
+        <a
+          class="text-[#9db8a8] hover:text-primary transition-colors text-sm font-medium"
+          href="#"
+          >Jawa Tengah</a
+        >
+        <span class="text-[#9db8a8] text-sm font-medium">/</span>
+        <span class="text-white text-sm font-medium">Candi Borobudur</span>
+      </div>
+      <div
+        class="relative w-full rounded-2xl overflow-hidden aspect-[21/9] min-h-[400px] group mb-8"
+      >
+        <div
+          class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+          data-alt="Pemandangan indah Candi Borobudur saat matahari terbit"
+          style="
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBicekjlbVUsZ018eb5mPJOE0VipB3bOyf7cBDDIzuWaH1IHhG5MHY7dDKVqziThR7O0w_t_b_51By3XDDERg_kUs96CqqDLiY9nCXD1lHQ-YUfwRXmtfsA4GuyF8jiAWDsLHikIRvpC_JQ3tT-zFjkhjVv4mTtT9lXoX7pQowWW3SNrdHUBtuWDXBOcZ_YbO2OkuAztzCZy-Pm_DLX_DuXGsv32Xbz9u0px4oIx0Wqmw7RIAkOZKjysyvz7bm1lxPh-RojQA1c3AM');
+          "
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 w-full p-6 lg:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span
+                class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-wider backdrop-blur-sm border border-primary/20"
+                >Situs Warisan Dunia</span
+              >
+              <span
+                class="flex items-center gap-1 text-white text-xs font-medium bg-black/40 px-2 py-1 rounded-full backdrop-blur-sm"
+              >
+                <span class="material-symbols-outlined text-[14px]"
+                  >location_on</span
+                >
+                Magelang, Jawa Tengah
+              </span>
+            </div>
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2 tracking-tight"
+            >
+              Candi Borobudur
+            </h1>
+            <div class="flex items-center gap-3">
+              <div class="flex text-yellow-400">
+                <span class="material-symbols-outlined text-[20px] fill-current"
+                  >star</span
+                >
+                <span class="material-symbols-outlined text-[20px] fill-current"
+                  >star</span
+                >
+                <span class="material-symbols-outlined text-[20px] fill-current"
+                  >star</span
+                >
+                <span class="material-symbols-outlined text-[20px] fill-current"
+                  >star</span
+                >
+                <span class="material-symbols-outlined text-[20px] fill-current"
+                  >star_half</span
+                >
+              </div>
+              <span class="text-white font-bold text-lg">4.9</span>
+              <span class="text-[#9db8a8] text-sm">(3,850 ulasan)</span>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-5 py-3 rounded-full font-bold transition-all border border-white/10"
+            >
+              <span class="material-symbols-outlined">favorite</span>
+              <span>Simpan</span>
+            </button>
+            <button
+              class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-5 py-3 rounded-full font-bold transition-all border border-white/10"
+            >
+              <span class="material-symbols-outlined">share</span>
+              <span>Bagikan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-10 relative">
+        <div class="flex-1 min-w-0">
+          <div
+            class="sticky top-[73px] z-40 bg-background-dark/95 backdrop-blur shadow-sm border-b border-[#29382f] -mx-4 px-4 lg:mx-0 lg:px-0 lg:rounded-t-2xl mb-8"
+          >
+            <div class="flex overflow-x-auto hide-scrollbar gap-8">
+              <a
+                class="flex flex-col items-center justify-center border-b-[3px] border-primary text-white py-4 min-w-[80px]"
+                href="#overview"
+              >
+                <span class="text-sm font-bold tracking-wide">Ringkasan</span>
+              </a>
+              <a
+                class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#9db8a8] hover:text-white transition-colors py-4 min-w-[80px]"
+                href="#gallery"
+              >
+                <span class="text-sm font-bold tracking-wide">Galeri</span>
+              </a>
+              <a
+                class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#9db8a8] hover:text-white transition-colors py-4 min-w-[80px]"
+                href="#location"
+              >
+                <span class="text-sm font-bold tracking-wide">Lokasi</span>
+              </a>
+              <a
+                class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#9db8a8] hover:text-white transition-colors py-4 min-w-[80px]"
+                href="#reviews"
+              >
+                <span class="text-sm font-bold tracking-wide">Ulasan</span>
+              </a>
+            </div>
+          </div>
+          <section class="mb-12" id="overview">
+            <h3 class="text-2xl font-bold text-white mb-4">
+              Tentang Destinasi
+            </h3>
+            <div class="prose prose-invert max-w-none text-[#9db8a8]">
+              <p class="mb-4 leading-relaxed">
+                Candi Borobudur adalah sebuah candi Buddha yang terletak di
+                Borobudur, Magelang, Jawa Tengah, Indonesia. Candi ini terletak
+                kurang lebih 100 km di sebelah barat daya Semarang, 86 km di
+                sebelah barat Surakarta, dan 40 km di sebelah barat laut
+                Yogyakarta.
+              </p>
+              <p class="leading-relaxed">
+                Monumen ini terdiri atas enam teras berbentuk bujur sangkar yang
+                di atasnya terdapat tiga pelataran melingkar, pada dindingnya
+                dihiasi dengan 2.672 panel relief dan aslinya terdapat 504 arca
+                Buddha. Borobudur memiliki koleksi relief Buddha terlengkap dan
+                terbanyak di dunia. Stupa utama terbesar teletak di tengah
+                sekaligus memahkotai bangunan ini, dikelilingi oleh tiga barisan
+                melingkar 72 stupa berlubang yang di dalamnya terdapat arca
+                Buddha tengah duduk bersila dalam posisi teratai sempurna dengan
+                mudra (sikap tangan) Dharmachakra mudra (memutar roda dharma).
+              </p>
+            </div>
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div
+                class="flex items-center gap-3 bg-surface-dark p-4 rounded-xl border border-white/5"
+              >
+                <span class="material-symbols-outlined text-primary">wifi</span>
+                <span class="text-white text-sm font-medium">Wi-Fi Gratis</span>
+              </div>
+              <div
+                class="flex items-center gap-3 bg-surface-dark p-4 rounded-xl border border-white/5"
+              >
+                <span class="material-symbols-outlined text-primary"
+                  >local_parking</span
+                >
+                <span class="text-white text-sm font-medium">Area Parkir</span>
+              </div>
+              <div
+                class="flex items-center gap-3 bg-surface-dark p-4 rounded-xl border border-white/5"
+              >
+                <span class="material-symbols-outlined text-primary"
+                  >restaurant</span
+                >
+                <span class="text-white text-sm font-medium">Kantin/Resto</span>
+              </div>
+              <div
+                class="flex items-center gap-3 bg-surface-dark p-4 rounded-xl border border-white/5"
+              >
+                <span class="material-symbols-outlined text-primary"
+                  >temple_buddhist</span
+                >
+                <span class="text-white text-sm font-medium">Pemandu</span>
+              </div>
+            </div>
+          </section>
+          <section class="mb-12 scroll-mt-28" id="gallery">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-2xl font-bold text-white">Galeri Foto</h3>
+              <button class="text-primary text-sm font-bold hover:underline">
+                Lihat Semua Foto
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-[400px]">
+              <div
+                class="md:col-span-2 h-full rounded-2xl overflow-hidden cursor-pointer group relative"
+              >
+                <img
+                  alt="Pemandangan stupa Candi Borobudur saat senja"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  data-alt="Pemandangan stupa Candi Borobudur saat senja"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkaxcT4kCKTIMA_okSpdeSGj1tUw_Zkf3ift3USBKkULPMWgYuSWQ5HaMXhtk5LUqaeU3-ZEvKTfjKAFhoBMZXzQuVfjt31mnRfGn81AZ-2HAfbX6yaeMiIonbMcgt1evt4q_-1wLUok5gfceJMwa4vFk0T3Xf9mXpKKf-GV6NLC9cb7nW41GPWqWfeCMUKwmaFxwTAjMBrCgMC4OR_sPRH_PF564-EYKSYHEQw_sJrg1t3EA9Zll6N587GZ0Ph729-DQlWjHEv44"
+                />
+                <div
+                  class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"
+                ></div>
+              </div>
+              <div class="flex flex-col gap-4 h-full">
+                <div
+                  class="flex-1 rounded-2xl overflow-hidden cursor-pointer group relative"
+                >
+                  <img
+                    alt="Wisatawan berjalan di area candi"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Wisatawan berjalan di area candi"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYJZGHyablVU0bZRCODsqJFvXO0HTcMaF0tngaNxcx32MygBcksG1yQoS4AEDsScDyz7p5nnlNan3VVP1b7FR7emV-abYW1-3YkXFVAFllQwfLpJFHbi2tY2seEaFP3KCDGZPBuA5rMF6JskGEzI0u82-qrXjeqPQgURqd0xlllVfWXDmgaJDa9wyPibKEpcdeiOWQFRdBKBGsZe8I4SgRKVE4FQpgyr_kaREtM_LKrTnpLAtN6_eyLvkk_yMxtfljldsw4ETL_Ac"
+                  />
+                </div>
+                <div
+                  class="flex-1 rounded-2xl overflow-hidden cursor-pointer group relative"
+                >
+                  <img
+                    alt="Relief dinding candi yang detail"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Relief dinding candi yang detail"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy3xQo9wH3cwu1DbS9eY2opyP_SC2C70EKARkbeMMWevau4tmxzr3uYJQ85FdpaAzmK9kZ5agbG1T9PXH6MaZPn8OcdtSlXSjOUUxzYH8Iqg6jvX4GdzKKcHyn1i0NoFAmoDCMXVtRV9tm_LXlBXzGYzbAXUOTSPEezZ0IUe_QMinGM98bLBi5m5sTwv5vV3P8eiWBR9GK4sPpA_AqDCX9W383Yqieog0-7RdaeaHhaYzJgxC6Q4eUM0JVDpzKWVqRH-8Ow6_a-UM"
+                  />
+                  <div
+                    class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <span class="text-white font-bold text-lg"
+                      >+12 Foto Lainnya</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mb-12 scroll-mt-28" id="location">
+            <h3 class="text-2xl font-bold text-white mb-6">Lokasi</h3>
+            <div
+              class="rounded-2xl overflow-hidden border border-white/10 h-[300px] relative bg-surface-dark"
+            >
+              <div
+                class="absolute inset-0 flex items-center justify-center bg-[#242f3e]"
+                data-location="Candi Borobudur"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBibmpTSjeRYWVVzhuW0Pnv0_Liy9JTVU5DEfIUJ4YYEmc12kA-8jTrkhhsrYYDgGtin-5n0FxxhvsOY6HFibT-O5K8isL7aHYrd-CvQTLX0wFKWUCCR9CBK5F9b0xmAGwfkRsvMRt9Zx7p5v6hqpBdqRjwFS-i07ahgurD-XZE_vbKU5wtz65ZclBTv0agNfK5LxAUMtYjAXUY0YiOOR_WXtjaNbA_Aj9sFEUJxQHnl0BzkNPyIAsIpZ2ONz0eBKR1p4GOPQQ6vwQ');
+                  background-size: cover;
+                  background-position: center;
+                  filter: grayscale(0.8) brightness(0.6);
+                "
+              >
+                <img
+                  alt="Peta area Candi Borobudur"
+                  class="w-full h-full object-cover opacity-40"
+                  data-alt="Peta menunjukkan lokasi Candi Borobudur"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBII2AsM6rMXChu7IymYOZg3bnp2TS_9HjbOJNa32m4sEZlluWtqk_77DuRkCh90HwawPePO8aBXJKTP_ve1BL9-7smZ6w7P1-dPTfNhc1LGZfaIVjBNofQmcpeacHKlgM9yqe9PyLMbt6Io0wKRQY1q3DetQWrJ0GGalu9K1jiux4HO0jZeTaP8bXm2ebD-YnSkxz9sP1boLFVHmE97mBmtux-G5wrYtzgnbmfueFUiCEUm1RufXurN4vAmiuBG2kgZqMUHTBTMYs"
+                />
+              </div>
+              <div
+                class="absolute top-4 right-4 bg-surface-darker p-3 rounded-xl shadow-xl border border-white/10"
+              >
+                <button
+                  class="flex items-center gap-2 text-primary font-bold text-sm"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >directions</span
+                  >
+                  Petunjuk Arah
+                </button>
+              </div>
+              <div
+                class="absolute bottom-4 left-4 bg-surface-darker/90 backdrop-blur p-4 rounded-xl border border-white/10 max-w-xs"
+              >
+                <p class="text-white font-bold text-sm mb-1">
+                  Taman Wisata Candi Borobudur
+                </p>
+                <p class="text-[#9db8a8] text-xs">
+                  Jl. Badrawati, Borobudur, Magelang, Jawa Tengah
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="mb-12 scroll-mt-28" id="reviews">
+            <h3 class="text-2xl font-bold text-white mb-6">
+              Ulasan Pengunjung
+            </h3>
+            <div
+              class="bg-surface-dark rounded-2xl p-6 md:p-8 mb-8 border border-white/5"
+            >
+              <div class="flex flex-wrap gap-x-12 gap-y-8">
+                <div class="flex flex-col justify-center gap-2 min-w-[140px]">
+                  <p
+                    class="text-white text-5xl font-black leading-tight tracking-[-0.033em]"
+                  >
+                    4.9
+                  </p>
+                  <div class="flex gap-1 text-primary">
+                    <span
+                      class="material-symbols-outlined text-[20px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[20px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[20px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[20px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[20px] fill-current"
+                      >star_half</span
+                    >
+                  </div>
+                  <p class="text-[#9db8a8] text-sm font-medium">
+                    Berdasarkan 3,850 ulasan
+                  </p>
+                </div>
+                <div
+                  class="grid flex-1 min-w-[200px] grid-cols-[20px_1fr_40px] items-center gap-y-3 gap-x-3"
+                >
+                  <p class="text-white text-sm font-medium">5</p>
+                  <div
+                    class="h-2 w-full overflow-hidden rounded-full bg-[#3c5345]/50"
+                  >
+                    <div
+                      class="h-full rounded-full bg-primary"
+                      style="width: 85%"
+                    ></div>
+                  </div>
+                  <p class="text-[#9db8a8] text-sm text-right">85%</p>
+                  <p class="text-white text-sm font-medium">4</p>
+                  <div
+                    class="h-2 w-full overflow-hidden rounded-full bg-[#3c5345]/50"
+                  >
+                    <div
+                      class="h-full rounded-full bg-primary"
+                      style="width: 10%"
+                    ></div>
+                  </div>
+                  <p class="text-[#9db8a8] text-sm text-right">10%</p>
+                  <p class="text-white text-sm font-medium">3</p>
+                  <div
+                    class="h-2 w-full overflow-hidden rounded-full bg-[#3c5345]/50"
+                  >
+                    <div
+                      class="h-full rounded-full bg-primary"
+                      style="width: 3%"
+                    ></div>
+                  </div>
+                  <p class="text-[#9db8a8] text-sm text-right">3%</p>
+                  <p class="text-white text-sm font-medium">2</p>
+                  <div
+                    class="h-2 w-full overflow-hidden rounded-full bg-[#3c5345]/50"
+                  >
+                    <div
+                      class="h-full rounded-full bg-primary"
+                      style="width: 1%"
+                    ></div>
+                  </div>
+                  <p class="text-[#9db8a8] text-sm text-right">1%</p>
+                  <p class="text-white text-sm font-medium">1</p>
+                  <div
+                    class="h-2 w-full overflow-hidden rounded-full bg-[#3c5345]/50"
+                  >
+                    <div
+                      class="h-full rounded-full bg-primary"
+                      style="width: 1%"
+                    ></div>
+                  </div>
+                  <p class="text-[#9db8a8] text-sm text-right">1%</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-6">
+              <div class="border-b border-[#29382f] pb-6">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-gray-600 overflow-hidden"
+                    >
+                      <img
+                        alt="Avatar pengguna"
+                        data-alt="Avatar pengguna Siti N."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKo6D87iw_ZSUt-em95tv_VVjC0u2rgpZij5vSJkBRxaH-VbUD_AsIpMWopCNSCZWyXaMMYr6ix2g0Q6P0NKRESnoTWoPddm4Ome8gOjEVo1QIBw5s981bPlevryOUi09iFyJ1yuazQF2m7qBrJlJdmPEoDOe3itWT9d3_MJJHu7n5VZphKyb5pRfaXtcD0wFYPtPhhQPTMgjFb6Zq-QWinMPc_gw9dMooqbGGIZ-woG02fwVB8UJXnVn_FMHJ73GmczJ26zDdQrk"
+                      />
+                    </div>
+                    <div>
+                      <p class="text-white font-bold text-sm">Siti Nurhaliza</p>
+                      <p class="text-[#9db8a8] text-xs">
+                        Berkunjung Oktober 2023
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex text-primary">
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                  </div>
+                </div>
+                <p class="text-[#d1d5db] text-sm leading-relaxed">
+                  Pengalaman yang luar biasa. Sangat disarankan untuk mengambil
+                  paket sunrise, pemandangannya magis sekali saat matahari
+                  terbit di antara stupa. Jangan lupa bawa air minum!
+                </p>
+              </div>
+              <div class="border-b border-[#29382f] pb-6">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-gray-600 overflow-hidden"
+                    >
+                      <img
+                        alt="Avatar pengguna"
+                        data-alt="Avatar pengguna Budi Santoso"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmmvlG7gid8eoYzMAnE405sFuiWAKp8-Po9-qV_JiccYtopkUDddZzIi4xbkthNgEMqvD_cWAHalfCF0lhjyx8sSnSSNCerX1ZHtzsUJQZXRacAVdXmCbFq2gWVgGICLdNaoy221QmDi2Y2xoJLtNV2H40U_C3z9iZutImwHb966GzqSnIWDJm5ZlT5lt9zYSSeKuWnu2pbcjiyiThWtmn395NsmFFsyfGnPHxwXEIOYzSDmtRhimGiM5Yo5j4Etibrh_FJ9s3Tm4"
+                      />
+                    </div>
+                    <div>
+                      <p class="text-white font-bold text-sm">Budi Santoso</p>
+                      <p class="text-[#9db8a8] text-xs">
+                        Berkunjung September 2023
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex text-primary">
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-[16px] fill-current"
+                      >star</span
+                    >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >star</span
+                    >
+                  </div>
+                </div>
+                <p class="text-[#d1d5db] text-sm leading-relaxed">
+                  Tempat bersejarah yang sangat terawat. Fasilitas parkir luas
+                  dan banyak penjual oleh-oleh di pintu keluar. Pastikan pakai
+                  sepatu yang nyaman karena banyak tangga.
+                </p>
+              </div>
+            </div>
+            <button
+              class="mt-6 w-full py-3 rounded-full border border-[#3c5345] text-white hover:bg-[#29382f] transition-colors font-medium"
+            >
+              Baca Semua 3,850 Ulasan
+            </button>
+          </section>
+        </div>
+        <aside class="w-full lg:w-[380px] flex-shrink-0">
+          <div
+            class="sticky top-28 bg-surface-dark border border-white/5 rounded-2xl p-6 shadow-2xl"
+          >
+            <div
+              class="flex items-end justify-between mb-6 border-b border-white/5 pb-6"
+            >
+              <div>
+                <p class="text-[#9db8a8] text-sm mb-1">Mulai dari</p>
+                <div class="flex items-baseline gap-1">
+                  <span class="text-3xl font-bold text-white">Rp 50rb</span>
+                  <span class="text-[#9db8a8] text-sm">/ orang</span>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-1 bg-primary/10 px-2 py-1 rounded text-primary text-xs font-bold"
+              >
+                <span class="material-symbols-outlined text-[14px]"
+                  >confirmation_number</span
+                >
+                Tersedia
+              </div>
+            </div>
+            <form class="flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <label class="text-white text-sm font-medium"
+                  >Pilih Tanggal</label
+                >
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#9db8a8]"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >calendar_today</span
+                    >
+                  </div>
+                  <input
+                    class="w-full bg-[#111814] border border-[#3c5345] text-white text-sm rounded-xl focus:ring-primary focus:border-primary block pl-10 p-3"
+                    placeholder="Pilih tanggal kunjungan"
+                    type="text"
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-white text-sm font-medium"
+                  >Jumlah Pengunjung</label
+                >
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#9db8a8]"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >group</span
+                    >
+                  </div>
+                  <select
+                    class="w-full bg-[#111814] border border-[#3c5345] text-white text-sm rounded-xl focus:ring-primary focus:border-primary block pl-10 p-3 appearance-none"
+                  >
+                    <option>1 Dewasa</option>
+                    <option>2 Dewasa</option>
+                    <option>2 Dewasa, 1 Anak</option>
+                    <option>3 Dewasa</option>
+                  </select>
+                  <div
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#9db8a8]"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >expand_more</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3 pt-2">
+                <label
+                  class="flex items-center justify-between p-3 rounded-xl border border-primary bg-primary/5 cursor-pointer"
+                >
+                  <div class="flex items-center gap-3">
+                    <input
+                      checked=""
+                      class="text-primary bg-[#111814] border-[#3c5345] focus:ring-primary"
+                      name="ticket-type"
+                      type="radio"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-bold">Tiket Domestik</p>
+                      <p class="text-[#9db8a8] text-xs">
+                        Halaman Pelataran Candi
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-white font-bold text-sm">Rp 50rb</span>
+                </label>
+                <label
+                  class="flex items-center justify-between p-3 rounded-xl border border-[#3c5345] bg-[#111814] hover:bg-[#29382f] cursor-pointer transition-colors"
+                >
+                  <div class="flex items-center gap-3">
+                    <input
+                      class="text-primary bg-[#111814] border-[#3c5345] focus:ring-primary"
+                      name="ticket-type"
+                      type="radio"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-bold">
+                        Tiket Naik Candi
+                      </p>
+                      <p class="text-[#9db8a8] text-xs">
+                        Akses ke Struktur Candi &amp; Guide
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-white font-bold text-sm">Rp 120rb</span>
+                </label>
+              </div>
+              <div
+                class="flex justify-between items-center py-4 border-t border-white/5 mt-2"
+              >
+                <span class="text-[#9db8a8] font-medium">Total Harga</span>
+                <span class="text-xl font-bold text-white">Rp 50.000</span>
+              </div>
+              <a
+                href="/tikcet-booking.html"
+                class="w-full bg-primary hover:bg-[#20c563] text-[#111814] font-bold py-4 rounded-full shadow-[0_0_20px_rgba(48,232,122,0.3)] hover:shadow-[0_0_30px_rgba(48,232,122,0.5)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                type="button"
+              >
+                <span>Pesan Sekarang</span>
+                <span class="material-symbols-outlined text-[20px] font-bold"
+                  >arrow_forward</span
+                >
+              </a>
+              <p class="text-center text-[#9db8a8] text-xs mt-2">
+                Bisa dibatalkan hingga 24 jam sebelum kunjungan.
+              </p>
+            </form>
+          </div>
+          <div
+            class="mt-6 bg-surface-dark border border-white/5 rounded-2xl p-6"
+          >
+            <h4 class="text-white font-bold mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[20px]"
+                >schedule</span
+              >
+              Jam Operasional
+            </h4>
+            <ul class="space-y-3">
+              <li class="flex justify-between text-sm">
+                <span class="text-[#9db8a8]">Senin - Jumat</span>
+                <span class="text-white font-medium">06:30 - 16:30 WIB</span>
+              </li>
+              <li class="flex justify-between text-sm">
+                <span class="text-[#9db8a8]">Sabtu - Minggu</span>
+                <span class="text-white font-medium">06:30 - 17:00 WIB</span>
+              </li>
+              <li
+                class="flex justify-between text-sm pt-2 border-t border-white/5 mt-2"
+              >
+                <span class="text-[#9db8a8] text-xs"
+                  >*Loket tutup 1 jam lebih awal</span
+                >
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer class="border-t border-[#29382f] bg-surface-dark py-12">
+      <div
+        class="max-w-[1440px] mx-auto px-4 lg:px-20 grid grid-cols-1 md:grid-cols-4 gap-8"
+      >
+        <div>
+          <div class="flex items-center gap-2 text-white mb-4">
+            <div class="size-6 text-primary">
+              <svg
+                class="w-full h-full text-current"
+                fill="none"
+                viewbox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  clip-rule="evenodd"
+                  d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <span class="font-bold text-lg">TravelEase</span>
+          </div>
+          <p class="text-[#9db8a8] text-sm leading-relaxed">
+            Sahabat terpercaya Anda untuk menjelajahi destinasi wisata terindah
+            di Indonesia.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Perusahaan</h4>
+          <ul class="space-y-2 text-[#9db8a8] text-sm">
+            <li><a class="hover:text-primary" href="#">Tentang Kami</a></li>
+            <li><a class="hover:text-primary" href="#">Karir</a></li>
+            <li><a class="hover:text-primary" href="#">Blog</a></li>
+            <li><a class="hover:text-primary" href="#">Pers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Bantuan</h4>
+          <ul class="space-y-2 text-[#9db8a8] text-sm">
+            <li><a class="hover:text-primary" href="#">Pusat Bantuan</a></li>
+            <li>
+              <a class="hover:text-primary" href="#">Syarat &amp; Ketentuan</a>
+            </li>
+            <li>
+              <a class="hover:text-primary" href="#">Kebijakan Privasi</a>
+            </li>
+            <li><a class="hover:text-primary" href="#">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Buletin</h4>
+          <p class="text-[#9db8a8] text-sm mb-4">
+            Berlangganan untuk info wisata terbaru.
+          </p>
+          <div class="flex gap-2">
+            <input
+              class="bg-[#111814] border border-[#3c5345] rounded-lg text-white text-sm px-3 py-2 w-full focus:ring-primary focus:border-primary"
+              placeholder="Alamat email"
+              type="email"
+            />
+            <button
+              class="bg-primary hover:bg-[#20c563] text-[#111814] rounded-lg px-3 py-2"
+            >
+              <span class="material-symbols-outlined">send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
